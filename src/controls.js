@@ -2,7 +2,7 @@ import { dimensions, racks, offsetLabel } from './model.js';
 import { crops } from './crops.js';
 import { moduleOptics } from './optics.js';
 
-export function renderControls(s, tab, open, commit) {
+export function renderControls(s, open, commit) {
   const host = document.querySelector('#fields');
   host.replaceChildren();
   let grid;
@@ -59,7 +59,7 @@ export function renderControls(s, tab, open, commit) {
     grid.append(label);
     el.addEventListener('change', () => {
       if (!el.reportValidity()) {
-        el.value = value;
+        el.value = key ? s[section][key] : s[section];
         return;
       }
       const next =
@@ -82,17 +82,14 @@ export function renderControls(s, tab, open, commit) {
     p.textContent = text;
     grid.append(p);
   };
-  if (tab === 'site') {
-    section('Site & day', offsetLabel(s.site.utcOffset));
-    field('date', 'Simulation date', { type: 'date', wide: true });
-    num('site.latitude', 'Latitude (° N)', -90, 90);
-    num('site.longitude', 'Longitude (° E)', -180, 180);
-    num('site.utcOffset', 'UTC offset (hours)', -12, 14);
-    hint(
-      'Enter the local UTC offset in effect on the selected date, including daylight saving time.',
-    );
-    return;
-  }
+  section('Site', offsetLabel(s.site.utcOffset));
+  num('site.latitude', 'Latitude (° N)', -90, 90);
+  num('site.longitude', 'Longitude (° E)', -180, 180);
+  num('site.utcOffset', 'UTC offset (hours)', -12, 14);
+  field('date', 'Simulation date', { type: 'date' });
+  hint(
+    'Enter the local UTC offset in effect on the selected date, including daylight saving time.',
+  );
   const r = s.racking,
     d = dimensions(s);
   section('Racking', racks[r.type]);

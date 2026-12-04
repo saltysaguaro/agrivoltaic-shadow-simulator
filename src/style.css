@@ -163,7 +163,6 @@ main {
 .side-title {
   padding: 19px 19px 14px;
 }
-.tabs,
 .views {
   display: flex;
   background: #eef1e9;
@@ -171,10 +170,6 @@ main {
   border-radius: 7px;
   gap: 3px;
 }
-.tabs {
-  margin: 0 17px 14px;
-}
-.tabs button,
 .views button {
   border: 0;
   background: transparent;
@@ -183,15 +178,10 @@ main {
   color: #536355;
   padding: 7px 10px;
 }
-.tabs button[aria-pressed='true'],
 .views button[aria-pressed='true'] {
   color: #244f36;
   background: #fff;
   box-shadow: 0 1px 4px #25392925;
-}
-.tabs .icon {
-  width: 15px;
-  height: 15px;
 }
 .settings details {
   border-top: 1px solid var(--line);

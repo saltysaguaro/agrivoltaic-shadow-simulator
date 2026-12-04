@@ -20,7 +20,6 @@ import { exportGif, exportPng } from './export.js';
 const $ = (s) => document.querySelector(s);
 let study = structuredClone(initial),
   minute = 540,
-  tab = 'system',
   field,
   timer = null,
   bounds,
@@ -28,7 +27,7 @@ let study = structuredClone(initial),
   aborter,
   cameraPreset = '3d';
 const yearTimeline = createYearTimeline(selectMoment);
-const open = new Set(['Racking', 'Array layout', 'Site & day']);
+const open = new Set(['Site', 'Racking', 'Array layout']);
 function cameraButtons(view) {
   document
     .querySelectorAll('[data-view]')
@@ -124,7 +123,7 @@ function selectMoment(date, t) {
   if (date !== study.date) {
     study.date = date;
     updateTimeline(t);
-    if (tab === 'site') controls();
+    $('#input-date').value = date;
   } else if (t < dayRange.start || t > dayRange.end) {
     drawDayTimeline(t);
   }
@@ -132,7 +131,7 @@ function selectMoment(date, t) {
 }
 
 function controls() {
-  renderControls(study, tab, open, change);
+  renderControls(study, open, change);
 }
 function build(refit = false) {
   field?.build(study);
@@ -188,18 +187,11 @@ function change(path, value) {
   controls();
   displayTime(minute);
 }
-function switchTab(next) {
-  tab = next;
-  $('#system-tab').setAttribute('aria-pressed', tab === 'system');
-  $('#site-tab').setAttribute('aria-pressed', tab === 'site');
-  controls();
-}
-$('#system-tab').onclick = () => switchTab('system');
-$('#site-tab').onclick = () => switchTab('site');
 $('#edit-site').onclick = () => {
-  open.add('Site & day');
-  switchTab('site');
-  $('#input-date').focus();
+  const latitude = $('#input-site-latitude');
+  open.add('Site');
+  latitude.closest('details').open = true;
+  latitude.focus();
 };
 document.querySelectorAll('[data-view]').forEach(
   (b) =>
