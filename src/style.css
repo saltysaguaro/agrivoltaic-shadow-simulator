@@ -644,3 +644,121 @@ dialog progress {
   font-size: 13px;
   margin-bottom: 8px;
 }
+
+.year-head {
+  flex-wrap: wrap;
+}
+.year-moment {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.year-moment input {
+  width: auto;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.year-chart {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 5px 8px;
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--muted);
+}
+#year-months,
+#year-plot,
+.year-hours {
+  position: relative;
+}
+#year-months span {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+}
+#year-plot {
+  height: clamp(270px, 33vh, 370px);
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+#year-plot:focus-visible {
+  outline: 3px solid #ae792c;
+  outline-offset: 2px;
+}
+#year-light,
+#year-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#year-grid {
+  background: repeating-linear-gradient(to right, #253f3729 0 1px, transparent 1px 25%);
+  box-shadow: inset 0 0 0 1px #253f3729;
+}
+#year-grid i {
+  position: absolute;
+  width: 100%;
+  border-top: 1px solid #253f3729;
+}
+#year-cursor {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: var(--pine);
+  box-shadow: 0 0 0 1px #253f37;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#year-cursor::before,
+#year-cursor::after {
+  content: '';
+  position: absolute;
+  background: #fff9;
+  box-shadow: 0 0 0 0.5px #27433966;
+}
+#year-cursor::before {
+  width: 200vw;
+  height: 1px;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#year-cursor::after {
+  width: 1px;
+  height: 100vh;
+  top: 50%;
+  left: 50%;
+  transform: translateY(-50%);
+}
+.year-hours {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  font-variant-numeric: tabular-nums;
+}
+.year-hours span {
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+.year-hours span:first-child { justify-content: flex-start; }
+.year-hours span:last-child { justify-content: flex-end; }
+.year-foot {
+  flex-wrap: wrap;
+}
+.year-key,
+.year-key span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.year-key { gap: 14px; }
+.swatch.night { background: #4a5f63; }
+.swatch.daylight { background: #ecc580; }

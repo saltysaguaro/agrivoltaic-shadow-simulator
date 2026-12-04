@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#193e32" />
     <meta
       name="description"
-      content="Design an agrivoltaic array, explore its shadows through a single day, and export a still PNG or looping GIF."
+      content="Design an agrivoltaic array, explore its shadows throughout the year, and export a still PNG or looping GIF."
     />
     <title>Agrivoltaic Shadow Simulator</title>
     <link
@@ -144,6 +144,37 @@
               <i data-icon="pin"></i><span id="site-info"></span
               ><i data-icon="edit"></i>
             </button>
+          </div>
+        </section>
+        <section class="card timeline" aria-labelledby="year-title">
+          <div class="time-head year-head">
+            <div class="heading">
+              <i data-icon="calendar"></i>
+              <h2 id="year-title">Year timeline</h2>
+            </div>
+            <label class="year-moment">Local date and time
+              <input id="year-moment" type="datetime-local" required
+                min="0001-01-01T00:00" max="9999-12-31T23:59" />
+            </label>
+          </div>
+          <div class="year-chart">
+            <div id="year-months" aria-hidden="true"></div>
+            <div id="year-plot" tabindex="0" role="group"
+              aria-label="Select a day and local time" aria-describedby="year-help">
+              <canvas id="year-light" aria-hidden="true"></canvas>
+              <div id="year-grid" aria-hidden="true"></div>
+              <div id="year-cursor" aria-hidden="true"></div>
+            </div>
+            <div class="year-hours" aria-hidden="true">
+              <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
+            </div>
+          </div>
+          <div class="timeline-foot year-foot">
+            <p id="year-help">Click or drag to select. Use ← → for minutes and ↑ ↓ for days.</p>
+            <div class="year-key">
+              <span><i class="swatch night"></i>Night</span>
+              <span><i class="swatch daylight"></i>Daylight</span>
+            </div>
           </div>
         </section>
       </div>

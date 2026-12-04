@@ -14,6 +14,7 @@ import {
   frameTimes,
   offsetLabel,
 } from './model.js';
+import { createYearTimeline } from './year-timeline.js';
 import { renderControls } from './controls.js';
 import { exportGif, exportPng } from './export.js';
 const $ = (s) => document.querySelector(s);
@@ -23,8 +24,10 @@ let study = structuredClone(initial),
   field,
   timer = null,
   bounds,
+  dayRange,
   aborter,
   cameraPreset = '3d';
+const yearTimeline = createYearTimeline(selectMoment);
 const open = new Set(['Racking', 'Array layout', 'Site & day']);
 function cameraButtons(view) {
   document
@@ -59,24 +62,25 @@ function displayTime(t) {
     year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(study.date + 'T12:00:00Z'));
+  yearTimeline.setMoment(study.date, t);
   $('#minute').value = t;
   $('#minute').setAttribute('aria-valuetext', clock(t));
   $('#marker').style.left =
-    (100 * (t - bounds.start)) / Math.max(1, bounds.end - bounds.start) + '%';
+    (100 * (t - dayRange.start)) / Math.max(1, dayRange.end - dayRange.start) + '%';
   $('#elevation').textContent = degrees(Math.asin(sun.z)).toFixed(1) + '°';
   $('#azimuth').textContent =
     ((degrees(Math.atan2(sun.x, sun.y)) + 360) % 360).toFixed(1) + '°';
 }
-function updateTimeline() {
-  bounds = daylight(study);
-  $('#minute').min = bounds.start;
-  $('#minute').max = bounds.end;
-  $('#start').textContent = clock(bounds.start);
-  $('#end').textContent = clock(bounds.end);
-  $('#mid').textContent = clock((bounds.start + bounds.end) / 2);
+function drawDayTimeline(t) {
+  dayRange = t < bounds.start || t > bounds.end ? { start: 0, end: 1439 } : bounds;
+  $('#minute').min = dayRange.start;
+  $('#minute').max = dayRange.end;
+  $('#start').textContent = clock(dayRange.start);
+  $('#end').textContent = clock(dayRange.end);
+  $('#mid').textContent = clock((dayRange.start + dayRange.end) / 2);
   const path = [];
   for (let i = 0; i <= 100; i++) {
-    const t = bounds.start + ((bounds.end - bounds.start) * i) / 100;
+    const t = dayRange.start + ((dayRange.end - dayRange.start) * i) / 100;
     const y =
       40 -
       38 *
@@ -92,6 +96,12 @@ function updateTimeline() {
     ' L1000 40H0Z" fill="#f5ebcd"/><path d="' +
     path.join(' ') +
     '" fill="none" stroke="#bd9147" stroke-width="1.5" vector-effect="non-scaling-stroke"/>';
+}
+
+function updateTimeline(t) {
+  bounds = daylight(study);
+  drawDayTimeline(t);
+  yearTimeline.setSite(study.date, study.site);
   $('#day-length').textContent = bounds.dark
     ? 'Polar night · no direct shadows'
     : bounds.start === 0 && bounds.end === 1439
@@ -109,6 +119,18 @@ function updateTimeline() {
     '  ·  ' +
     offsetLabel(utcOffset);
 }
+function selectMoment(date, t) {
+  stop();
+  if (date !== study.date) {
+    study.date = date;
+    updateTimeline(t);
+    if (tab === 'site') controls();
+  } else if (t < dayRange.start || t > dayRange.end) {
+    drawDayTimeline(t);
+  }
+  displayTime(t);
+}
+
 function controls() {
   renderControls(study, tab, open, change);
 }
@@ -161,10 +183,10 @@ function change(path, value) {
     ? 'Adjusted ' + changes.join(', ') + ' for hardware clearance.'
     : '';
   study = next;
-  if (isSite) updateTimeline();
+  if (isSite) updateTimeline(minute);
   else build();
   controls();
-  displayTime(Math.max(bounds.start, Math.min(minute, bounds.end)));
+  displayTime(minute);
 }
 function switchTab(next) {
   tab = next;
@@ -201,7 +223,7 @@ $('#play').onclick = () => {
     stop();
     return;
   }
-  if (minute >= bounds.end) displayTime(bounds.start);
+  if (minute < bounds.start || minute >= bounds.end) displayTime(bounds.start);
   let last = performance.now(),
     cursor = minute;
   $('#play').innerHTML = icon('pause') + '<span>Pause</span>';
@@ -326,6 +348,6 @@ $('#save').onclick = async () => {
   }
 };
 controls();
-updateTimeline();
+updateTimeline(minute);
 build(true);
 displayTime(minute);

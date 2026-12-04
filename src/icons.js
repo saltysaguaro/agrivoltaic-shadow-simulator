@@ -1,4 +1,5 @@
 const paths = {
+  calendar: 'M3 5h18v16H3zM3 10h18M7 3v4m10-4v4',
   download: 'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
   sliders: 'M3 6h8m5 0h5m-18 6h3m5 0h10M3 18h11m5 0h2M11 3v6m-5 0v6m8 0v6',
   panels: 'm6 5-4 12h17l4-12zm-2 6h17M12 5 8 17m10-12-4 12m-3 0-1 4m-4 0h9',

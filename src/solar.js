@@ -2,14 +2,11 @@ import { Vector3 } from 'three';
 const r = Math.PI / 180;
 // NOAA fractional-year approximation; geometric sun, no atmospheric refraction.
 export function solarPosition(date, minute, site) {
-  const day =
-    Math.floor(
-      (Date.parse(date + 'T12:00:00Z') -
-        Date.UTC(Number(date.slice(0, 4)), 0, 1)) /
-        86400000,
-    ) + 1;
-  const year = Number(date.slice(0, 4)),
-    days = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86400000;
+  const year = date.slice(0, 4);
+  const yearStart = Date.parse(year + '-01-01T00:00Z');
+  const day = 1 + (Date.parse(date + 'T00:00Z') - yearStart) / 86400000;
+  const y = Number(year);
+  const days = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0) ? 366 : 365;
   const g = ((2 * Math.PI) / days) * (day - 1 + (minute / 60 - 12) / 24);
   const eq =
     229.18 *
